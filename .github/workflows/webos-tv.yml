@@ -1,0 +1,32 @@
+name: Build COLONY PLAYER webOS TV
+on:
+  push:
+    branches: [webos-tv]
+    paths:
+      - "webos-tv/**"
+      - ".github/workflows/webos-tv.yml"
+  workflow_dispatch:
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install LG webOS CLI
+        run: npm install --global @webos-tools/cli
+      - name: Package webOS app
+        run: |
+          mkdir -p dist
+          ares-package ./webos-tv --outdir ./dist
+      - name: Upload IPK
+        uses: actions/upload-artifact@v4
+        with:
+          name: COLONY-PLAYER-webOS-IPK
+          path: dist/*.ipk
+          if-no-files-found: error
+          retention-days: 14
