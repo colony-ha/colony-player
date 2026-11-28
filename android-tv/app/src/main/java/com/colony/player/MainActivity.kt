@@ -118,7 +118,12 @@ class MainActivity : ComponentActivity() {
         "NO_PLAYLIST" -> "Add an M3U playlist on the website, then press RELOAD."
         "M3U_ONLY" -> "This player accepts M3U and M3U Plus playlists only. Xtream is not supported."
         "INVALID_PLAYLIST_URL" -> "The playlist URL is invalid."
-        "NETWORK_ERROR" -> "Network connection failed. Check the TV internet connection."
+        "NETWORK_ERROR" -> "Network connection failed while contacting COLONY PLAYER."
+        "PLAYLIST_TIMEOUT" -> "The playlist server took too long to respond. Press RELOAD to try again."
+        "PLAYLIST_DNS_ERROR" -> "The TV could not find the playlist server address (DNS)."
+        "PLAYLIST_SSL_ERROR" -> "Secure connection to the playlist server failed (SSL/TLS)."
+        "PLAYLIST_CONNECTION_ERROR" -> "Could not connect to the playlist server. The server may be refusing this app."
+        "PLAYLIST_DOWNLOAD_ERROR" -> "The playlist download failed. Press RELOAD to try again."
         "EMPTY_PLAYLIST" -> "The playlist server returned an empty file."
         else -> "Server response: $code"
     }
