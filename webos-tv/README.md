@@ -25,7 +25,7 @@ This is the first TV-specific webOS build of COLONY PLAYER. It is a packaged web
 3. Run **webOS: Install Global Packages** from the VS Code Command Palette.
 4. Install the webOS TV Simulator from the webOS Studio Package Manager.
 5. Open this repository and choose the `webos-tv` folder as the app project.
-6. Use **webOS TV: Package** (or `ares-package`) to generate the `.ipk` file.
+6. The repository workflow validates `app.js` and `appinfo.json`, then packages the app as an `.ipk` on each push to `webos-tv`. You can also use **webOS TV: Package** (or `ares-package`) locally.
 7. Run the app on the Simulator from webOS Studio.
 
 Official LG references:
