@@ -19,6 +19,10 @@ jobs:
           node-version: 20
       - name: Install LG webOS CLI
         run: npm install --global @webos-tools/cli
+      - name: Validate app source
+        run: |
+          node --check webos-tv/app.js
+          node -e "JSON.parse(require('fs').readFileSync('webos-tv/appinfo.json', 'utf8'))"
       - name: Package webOS app
         run: |
           mkdir -p dist
