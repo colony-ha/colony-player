@@ -57,7 +57,53 @@ async function loadDevices(){
   body.innerHTML="<tr><td colspan='7'>تعذر تحميل الأجهزة: "+readable(err.message)+"</td></tr>";
  }
 }
-async function loadCodes(){const body=$("codesBody");body.innerHTML="<tr><td colspan='5'>جارٍ التحميل...</td></tr>";try{const d=await call("/codes");body.innerHTML="";for(const c of d.codes){const tr=document.createElement("tr");const status=document.createElement("td"),created=document.createElement("td"),used=document.createElement("td"),device=document.createElement("td"),action=document.createElement("td");const badge=document.createElement("span");badge.className="status "+c.status;badge.textContent=c.status==="available"?"غير مستعمل":c.status==="redeemed"?"مستعمل":"ملغى";status.append(badge);created.textContent=new Date(c.created_at*1000).toLocaleString();used.textContent=c.redeemed_at?new Date(c.redeemed_at*1000).toLocaleString():"—";device.textContent=c.device_id||"—";if(c.status==="available"){const btn=document.createElement("button");btn.className="small-action";btn.textContent="إلغاء";btn.addEventListener("click",async()=>{if(!confirm("إلغاء هذا الكود؟"))return;try{await call("/codes/"+encodeURIComponent(c.id),{method:"DELETE"});await loadCodes()}catch(err){alert(readable(err.message))}});action.append(btn)}else action.textContent="—";tr.append(status,created,used,device,action);body.append(tr)}if(!d.codes.length)body.innerHTML="<tr><td colspan='5'>لا توجد أكواد بعد.</td></tr>"}catch(err){if(err.message==="UNAUTHORIZED"){token="";sessionStorage.removeItem("colony_admin_token");show("loginPanel")}message("loginNotice",readable(err.message))}}
+async function loadCodes(){
+ const body=$("codesBody");
+ body.innerHTML="<tr><td colspan='6'>جارٍ التحميل...</td></tr>";
+ try{
+  const d=await call("/codes");
+  body.innerHTML="";
+  for(const c of d.codes||[]){
+   const tr=document.createElement("tr");
+   const code=document.createElement("td");
+   code.textContent=c.code||"غير متاح";
+   code.dir="ltr";
+   code.style.fontFamily="monospace";
+   code.style.whiteSpace="nowrap";
+   code.style.fontWeight="700";
+   const status=document.createElement("td");
+   const created=document.createElement("td");
+   const used=document.createElement("td");
+   const device=document.createElement("td");
+   const action=document.createElement("td");
+   const badge=document.createElement("span");
+   badge.className="status "+c.status;
+   badge.textContent=c.status==="available"?"غير مستعمل":c.status==="redeemed"?"مستعمل":"ملغى";
+   status.append(badge);
+   created.textContent=c.created_at?new Date(c.created_at*1000).toLocaleString():"—";
+   used.textContent=c.redeemed_at?new Date(c.redeemed_at*1000).toLocaleString():"—";
+   device.textContent=c.device_id||"لم يُفعّل بعد";
+   device.dir="ltr";
+   if(c.status==="available"){
+    const btn=document.createElement("button");
+    btn.className="small-action";
+    btn.textContent="إلغاء";
+    btn.addEventListener("click",async()=>{
+     if(!confirm("إلغاء هذا الكود؟"))return;
+     try{await call("/codes/"+encodeURIComponent(c.id),{method:"DELETE"});await loadCodes()}
+     catch(err){alert(readable(err.message))}
+    });
+    action.append(btn);
+   }else action.textContent="—";
+   tr.append(code,status,created,used,device,action);
+   body.append(tr);
+  }
+  if(!(d.codes||[]).length)body.innerHTML="<tr><td colspan='6'>لا توجد أكواد بعد.</td></tr>";
+ }catch(err){
+  if(err.message==="UNAUTHORIZED"){token="";sessionStorage.removeItem("colony_admin_token");show("loginPanel")}
+  message("loginNotice",readable(err.message));
+ }
+}
 $("generateForm").addEventListener("submit",async e=>{e.preventDefault();const b=e.currentTarget.querySelector("button");b.disabled=true;try{const d=await call("/codes",{method:"POST",body:JSON.stringify({count:Number(new FormData(e.currentTarget).get("count"))})});$("codesText").textContent=d.codes.join("\n");$("newCodes").hidden=false;await loadCodes()}catch(err){alert(readable(err.message))}finally{b.disabled=false}});
 $("copyCodes").addEventListener("click",async()=>{await navigator.clipboard.writeText($("codesText").textContent);$("copyCodes").textContent="تم النسخ"});
 $("refreshCodes").addEventListener("click",loadCodes);
