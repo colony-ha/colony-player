@@ -12,3 +12,8 @@
 /* Explicit logout button styling: prevent the browser's default white button surface. */
 #logoutButton{appearance:none;-webkit-appearance:none;display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:18px;padding:13px 22px;width:100%;background:transparent!important;color:#e5dfd2!important;border:1px solid #6b5a37;border-radius:8px;font:700 13px 'Cairo',sans-serif;cursor:pointer;}
 #logoutButton:hover{background:#d5b46b12!important;border-color:var(--gold);color:var(--gold2)!important;}
+
+
+/* Keep MAC address input LTR on RTL pages and mobile browsers. */
+#deviceId{direction:ltr!important;text-align:left!important;unicode-bidi:isolate!important;text-transform:uppercase;letter-spacing:.08em;font-family:Inter,monospace!important;}
+#deviceId::placeholder{direction:ltr;text-align:left;letter-spacing:.04em;}
