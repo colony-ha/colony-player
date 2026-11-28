@@ -7,6 +7,10 @@ import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONObject
 import java.io.IOException
+import java.net.ConnectException
+import java.net.UnknownHostException
+import java.net.SocketTimeoutException
+import javax.net.ssl.SSLException
 import com.colony.player.model.MediaEntry
 import com.colony.player.playlist.M3uPlaylistParser
 import java.util.concurrent.TimeUnit
@@ -82,7 +86,14 @@ class ColonyApi {
                 return body.byteStream().use { M3uPlaylistParser.parse(it) }
             }
         } catch (error: IOException) {
-            throw ApiException("NETWORK_ERROR", error)
+            val code = when (error) {
+                is SocketTimeoutException -> "PLAYLIST_TIMEOUT"
+                is UnknownHostException -> "PLAYLIST_DNS_ERROR"
+                is SSLException -> "PLAYLIST_SSL_ERROR"
+                is ConnectException -> "PLAYLIST_CONNECTION_ERROR"
+                else -> "PLAYLIST_DOWNLOAD_ERROR"
+            }
+            throw ApiException(code, error)
         }
     }
 
