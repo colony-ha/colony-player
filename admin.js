@@ -85,16 +85,29 @@ async function loadCodes(){
    device.textContent=c.device_id||"لم يُفعّل بعد";
    device.dir="ltr";
    if(c.status==="available"){
-    const btn=document.createElement("button");
-    btn.className="small-action";
-    btn.textContent="إلغاء";
-    btn.addEventListener("click",async()=>{
-     if(!confirm("إلغاء هذا الكود؟"))return;
-     try{await call("/codes/"+encodeURIComponent(c.id),{method:"DELETE"});await loadCodes()}
+    const revokeBtn=document.createElement("button");
+    revokeBtn.className="small-action";
+    revokeBtn.textContent="إلغاء";
+    revokeBtn.addEventListener("click",async()=>{
+     if(!confirm("إلغاء هذا الكود ومنع استعماله؟"))return;
+     try{await call("/codes/"+encodeURIComponent(c.id),{method:"PATCH",body:JSON.stringify({action:"revoke"})});await loadCodes()}
      catch(err){alert(readable(err.message))}
     });
-    action.append(btn);
-   }else action.textContent="—";
+    action.append(revokeBtn);
+   }
+   if(c.status!=="redeemed"){
+    const deleteBtn=document.createElement("button");
+    deleteBtn.className="small-action danger-action";
+    deleteBtn.textContent="مسح الكود";
+    deleteBtn.title="حذف الكود نهائياً من السجل";
+    deleteBtn.addEventListener("click",async()=>{
+     if(!confirm("تأكيد مسح هذا الكود نهائياً؟ لا يمكن التراجع عن العملية."))return;
+     deleteBtn.disabled=true;
+     try{await call("/codes/"+encodeURIComponent(c.id),{method:"DELETE"});await loadCodes()}
+     catch(err){alert(readable(err.message));deleteBtn.disabled=false}
+    });
+    action.append(deleteBtn);
+   }else action.textContent="مستعمل — محفوظ في السجل";
    tr.append(code,status,created,used,device,action);
    body.append(tr);
   }
