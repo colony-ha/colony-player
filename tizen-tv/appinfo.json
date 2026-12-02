@@ -1,0 +1,13 @@
+{
+  "id": "com.colony.player",
+  "version": "1.0.0",
+  "vendor": "COLONY DIGITAL",
+  "type": "web",
+  "main": "index.html",
+  "title": "COLONY PLAYER",
+  "icon": "icon.png",
+  "largeIcon": "largeicon.png",
+  "appDescription": "Your player. Your choice.",
+  "resolution": "1920x1080",
+  "requiredMemory": 32
+}
