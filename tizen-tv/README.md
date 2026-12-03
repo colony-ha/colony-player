@@ -1,34 +1,28 @@
-# COLONY PLAYER — LG webOS TV
+# COLONY PLAYER — Samsung Tizen TV
 
-This is the first TV-specific webOS build of COLONY PLAYER. It is a packaged web app (not an Android APK) and is kept on the `webos-tv` branch so it does not replace the website or Android project.
+This folder contains the Samsung Tizen TV web application. It is separate from the LG webOS app under `webos-tv/`; do not copy Tizen files over the webOS project.
 
-## Implemented in this first build
-- LG webOS app metadata and 1920x1080 TV layout.
-- Black/gold COLONY PLAYER branding.
-- First-run device activation screen with a persistent locally generated device address and six-digit device key, copy controls, website link, and reload.
-- Device registration and login against the existing Cloudflare Pages API.
-- 7-day trial / annual entitlement check through the existing API.
-- Loads the device's M3U playlist through the authenticated `/api/playlists/:id/content` endpoint.
-- Home screen with LIVE TV, MOVIES, SERIES and FAVORITES, HISTORY, UPDATE, DEVICE, LOGOUT.
-- Search, group filtering, favorites and viewing history saved on the TV.
-- HTML5 video playback using the TV's native media stack.
-- Directional remote navigation, OK/Enter and Back handling.
+## Included app features
 
-## Current limitations
-- This first pass supports M3U/M3U8 playlist text. Xtream login conversion is not yet implemented in the webOS app.
-- Playback is dependent on the TV model's supported container, codec, audio format and stream protocol. LG's platform supports HLS on TV devices, but individual streams still need testing on the target TV.
-- This source has not yet been packaged or run in an LG simulator/physical TV. The IPK must be built with LG's webOS TV tooling and then tested.
+- 1920×1080 black-and-gold TV interface.
+- Device activation using a locally generated persistent device address and six-digit key.
+- Registration, login, subscription checks, and playlist retrieval through the existing COLONY PLAYER Cloudflare Pages API.
+- M3U playlist parsing, channel groups, search, favorites, and viewing history.
+- Native Samsung Tizen HTML5 video/HLS playback path.
+- TV remote navigation and Back handling.
+- Package target: Samsung Tizen Web Application (`.wgt`).
 
-## Build on Windows 11
-1. Install Visual Studio Code.
-2. Install the official **webOS Studio** extension by LG.
-3. Run **webOS: Install Global Packages** from the VS Code Command Palette.
-4. Install the webOS TV Simulator from the webOS Studio Package Manager.
-5. Open this repository and choose the `webos-tv` folder as the app project.
-6. The repository workflow validates `app.js` and `appinfo.json`, then packages the app as an `.ipk` on each push to `webos-tv`. You can also use **webOS TV: Package** (or `ares-package`) locally.
-7. Run the app on the Simulator from webOS Studio.
+## Tizen Studio project setup
 
-Official LG references:
-- https://webostv.developer.lge.com/develop/references/appinfo-json
-- https://webostv.developer.lge.com/develop/tools/webos-studio-dev-guide
-- https://webostv.developer.lge.com/develop/specifications/streaming-protocol-drm
+1. Create or open a **TV-samsung Web Application** project in Tizen Studio.
+2. Keep the Tizen Studio-generated `config.xml` and the active Samsung certificate profile.
+3. Copy the contents of this folder into the project root, but do not replace `config.xml` with another platform's manifest.
+4. Confirm the Tizen application ID and package values in `config.xml` match the certificate profile.
+5. Build and sign the project as a Tizen `.wgt`, then install it on the Samsung TV emulator.
+
+## Important test notes
+
+- The app does not include TV channels or subscription content. Add a playlist you are authorized to use through the COLONY PLAYER website.
+- HLS playback depends on the stream's format, codecs, network access, and the selected Tizen TV emulator/device.
+- A Tizen Studio JavaScript/CSS validation warning is a static-editor diagnostic; it is not proof that the application failed to build or run. Confirm the actual result from the build output and emulator.
+- The Tizen project has not been declared release-ready until the signed `.wgt` installs and its activation, remote navigation, playlist loading, and playback have been tested.
