@@ -49,7 +49,7 @@
   </form>
 </div>
 <form id="playlistForm">
-<label for="playlistName" data-i18n="playlistName">اسم القائمة</label><input id="playlistName" name="playlistName" placeholder="مثلاً: قائمتي" required>
+<label for="playlistName" data-i18n="playlistName">اسم القائمة</label><input id="playlistName" name="playlistName" data-i18n-placeholder="playlistNamePlaceholder" placeholder="مثلاً: قائمتي" required>
 <label for="playlistType" data-i18n="playlistType">نوع القائمة</label><select id="playlistType" name="playlistType"><option value="m3u">M3U / M3U8</option><option value="xtream">Xtream Codes API</option></select>
 <label for="playlistUrl" data-i18n="playlistUrl">رابط قائمة التشغيل</label><textarea id="playlistUrl" name="playlistUrl" rows="3" placeholder="https://..." required></textarea>
 <button class="btn btn-gold btn-full" type="submit" data-i18n="addPlaylist">إضافة قائمة التشغيل</button><p class="form-status" id="playlistStatus" role="status" aria-live="polite"></p></form>
